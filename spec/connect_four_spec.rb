@@ -104,4 +104,26 @@ describe Connect do
       end
     end
   end
+
+  describe '#first_turn' do
+    context 'when the random number is less than 51' do
+      subject(:player_one_begins) { described_class.new}
+      it 'gives @turn the value of player_one' do
+        random_number = 40
+        player_one_begins.first_turn(random_number)
+        result = player_one_begins.turn
+        expect(result).to equal(player_one_begins.player_one)
+      end
+    end
+
+    context 'when the random number if greater or equal than 51' do
+      subject(:player_two_begins) { described_class.new }
+      it 'gives @turn the value of player_two' do
+        random_number = 51
+        player_two_begins.first_turn(random_number)
+        result = player_two_begins.turn
+        expect(result).to equal(player_two_begins.player_two)
+      end
+    end
+  end
 end

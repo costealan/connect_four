@@ -1,9 +1,18 @@
 class Connect
-attr_accessor :player_one, :player_two
-  def initialize(taken = [], player_one = [], player_two=[])
+attr_accessor :player_one, :player_two, :turn
+  def initialize(taken = [], player_one = [], player_two=[], turn = nil)
     @taken = taken
     @player_one = player_one
     @player_two = player_two
+    @turn = turn
+  end
+
+  def first_turn(random_number)
+    if random_number < 51
+      @turn = @player_one
+    else
+      @turn = @player_two
+    end
   end
 
   def add_chip(x, y, current_player)
