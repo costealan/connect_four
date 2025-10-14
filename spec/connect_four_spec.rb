@@ -126,4 +126,26 @@ describe Connect do
       end
     end
   end
+
+  describe '#change_turn' do 
+    context 'when player one finishes their turn' do 
+      subject(:game) { described_class.new([[4, 1]], [4, 1])}
+      it 'changes turn to player two' do
+        game.turn = game.player_one
+        game.change_turn
+        result = game.turn
+        expect(result).to equal(game.player_two)
+      end
+    end
+    
+    context 'when player two finished their turn' do
+      subject(:game) { described_class.new([[4,1]], [], [4, 1])}
+      it 'changes turn to player one' do
+        game.turn = game.player_two
+        game.change_turn
+        result = game.turn
+        expect(result).to equal(game.player_one)
+      end
+    end
+  end
 end

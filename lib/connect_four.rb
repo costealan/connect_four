@@ -7,6 +7,14 @@ attr_accessor :player_one, :player_two, :turn
     @turn = turn
   end
 
+  def change_turn
+    if @turn == @player_one
+      @turn = @player_two
+    else
+      @turn = @player_one
+    end
+  end
+
   def first_turn(random_number)
     if random_number < 51
       @turn = @player_one
