@@ -5,7 +5,7 @@ class Connect
   end
 
   def valid_coordinates?(x, y)
-    if x >= 1 && x <= 6 && y >= 1 && y <= 7
+    if x.between?(1, 7) && y.between?(1, 6)
       return true  
     else
       false
@@ -15,5 +15,5 @@ class Connect
   def available_coordinate?(x, y)
     !@taken.include?([x, y])
   end
-  
+
 end
