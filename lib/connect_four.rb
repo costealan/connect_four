@@ -1,7 +1,16 @@
 class Connect
-
-  def initialize(taken = [])
+attr_accessor :player_one, :player_two
+  def initialize(taken = [], player_one = [], player_two=[])
     @taken = taken
+    @player_one = player_one
+    @player_two = player_two
+  end
+
+  def add_chip(x, y, current_player)
+    if valid_coordinates?(x, y) && available_coordinate?(x, y) && landing?(x, y)
+      @taken.push([x, y])
+      current_player.push([x, y])
+    end
   end
 
   def valid_coordinates?(x, y)
@@ -25,4 +34,9 @@ class Connect
       false
     end
   end
+
+  def taken
+    @taken
+  end
+
 end

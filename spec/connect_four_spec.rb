@@ -67,6 +67,41 @@ describe Connect do
         expect(landing).to be false
       end
     end
-    
+  end
+
+  describe '#add_chip' do
+    context 'when the conditions are correct -available space, correct coordinates and has a place to land' do 
+      let(:game) {described_class.new} 
+      it 'adds the coordinate to taken' do
+        game.add_chip(4, 1, game.player_one)
+        result = game.taken
+        expect(result).to eq([[4, 1]])
+      end
+
+      it 'adds the coordinate to player 1 and none to player 2' do
+        game.add_chip(4,1, game.player_one)
+        current_player = game.player_one
+        waiting_player = game.player_two
+        expect(current_player).to include([4, 1])
+        expect(waiting_player).not_to include([4, 1])
+      end
+
+      it 'add the coordinate to player 2 and none to player 1' do
+        game.add_chip(4,1, game.player_two)
+        current_player = game.player_two
+        waiting_player = game.player_one
+        expect(current_player).to include([4, 1])
+        expect(waiting_player).not_to include([4, 1])
+      end
+    end
+
+    context 'when the conditions are incorrect' do
+      let(:game) {described_class.new([[4, 1]])} 
+      it 'doesnt duplicate the coordinate in taken' do
+        game.add_chip(4, 1, game.player_one)
+        result = game.taken
+        expect(result).to eq([[4, 1]])
+      end
+    end
   end
 end
