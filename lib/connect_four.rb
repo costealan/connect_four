@@ -1,11 +1,49 @@
 class Connect
 attr_accessor :player_one, :player_two, :turn
-  def initialize(taken = [], player_one = [], player_two=[], turn = nil)
+  DIRECTION_PAIRS = [
+    [[-1,  0], [ 1,  0]], # horizontal
+    [[ 0, -1], [ 0,  1]], # vertical
+    [[-1, -1], [ 1,  1]], # diagonal \
+    [[-1,  1], [ 1, -1]]  # diagonal /
+  ]
+
+  def initialize(taken = [], player_one = [], player_two=[], turn = nil, winner = nil)
     @taken = taken
     @player_one = player_one
     @player_two = player_two
     @turn = turn
+    @winner = winner
   end
+
+
+  def winner?
+    x, y = @turn&.last
+    return nil unless x && y
+
+    coords = @turn
+
+    DIRECTION_PAIRS.each do |(d1, d2)|
+      total = 1 + count_one_dir(coords, x, y, *d1) + count_one_dir(coords, x, y, *d2)
+      if total >= 4
+        @winner = @turn
+        return @winner
+      end
+    end
+
+    nil
+  end
+
+  def count_one_dir(coords, x, y, dx, dy)
+    count = 0
+    loop do
+      x += dx
+      y += dy
+      break unless coords.include?([x, y])
+      count += 1
+    end
+    count
+  end
+
 
   def change_turn
     if @turn == @player_one
@@ -56,4 +94,5 @@ attr_accessor :player_one, :player_two, :turn
     @taken
   end
 
+  
 end

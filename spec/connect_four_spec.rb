@@ -148,4 +148,128 @@ describe Connect do
       end
     end
   end
+
+  describe 'winner?' do
+    context 'when there are four horizontally adjacent coordinates going left for player one' do
+      taken_slots = [[2, 1],[3, 1], [2,2], [4, 1], [5, 1], [6, 1], [7, 1]]
+      player_one_coordinates = [[6, 1], [5, 1], [4, 1], [7, 1]]
+      player_two_coordinates = [[2, 1],[3, 1], [2,2]]
+      subject(:winner_left_one) { described_class.new(taken_slots, player_one_coordinates, player_two_coordinates)}
+      it 'declares player one as the winner' do
+        winner_left_one.turn = winner_left_one.player_one
+        winner = winner_left_one.winner?
+        expect(winner).to equal(winner_left_one.player_one)
+      end
+    end
+
+     context 'when there are four horizontally adjacent coordinates going left for player two' do
+      taken_slots = [[2, 1],[3, 1], [2,2], [4, 1], [5, 1], [6, 1], [7, 1]]
+      player_two_coordinates = [[4, 1], [5, 1], [6, 1], [7, 1]]
+      player_one_coordinates = [[2, 1],[3, 1], [2,2]]
+      subject(:winner_left_two) { described_class.new(taken_slots, player_one_coordinates, player_two_coordinates)}
+      it 'declares player one as the winner' do
+        winner_left_two.turn = winner_left_two.player_two
+        winner = winner_left_two.winner?
+        expect(winner).to equal(winner_left_two.player_two)
+      end
+    end
+
+    context 'when there are four horizontal adjacent coordinates going right for player one' do
+      taken_slots = [[2, 1],[3, 1], [2,2], [4, 1], [5, 1], [6, 1], [7, 1]]
+      player_one_coordinates = [[7, 1], [5, 1], [6, 1], [4, 1]]
+      player_two_coordinates = [[2, 1],[3, 1], [2,2]]
+      subject(:winner_right_one) { described_class.new(taken_slots, player_one_coordinates, player_two_coordinates)}
+      it 'delcares player one as the winner' do
+        winner_right_one.turn = winner_right_one.player_one
+        winner = winner_right_one.winner?
+        expect(winner).to equal(winner_right_one.player_one)
+      end
+    end
+
+    context 'when there are four horizontal adjacent coordinates going right for player two' do
+      taken_slots = [[2, 1],[3, 1], [2,2], [4, 1], [5, 1], [6, 1], [7, 1]]
+      player_two_coordinates = [[7, 1], [5, 1], [6, 1], [4, 1]]
+      player_one_coordinates = [[2, 1],[3, 1], [2,2]]
+      subject(:winner_right_two) { described_class.new(taken_slots, player_one_coordinates, player_two_coordinates)}
+      it 'delcares player two as the winner' do
+        winner_right_two.turn = winner_right_two.player_two
+        winner = winner_right_two.winner?
+        expect(winner).to equal(winner_right_two.player_two)
+      end
+    end
+
+    context 'when there four vertical coordinates going down for player one' do
+      taken_slots = [[4, 1], [4, 2], [4, 3], [4, 4],[2, 1], [3, 1], [5, 1]]
+      player_one_coordinates = [[4, 1], [4, 2], [4, 3], [4, 4]]
+      player_two_coordinates = [[2, 1], [3, 1], [5, 1]]
+      subject(:winner_vertical_one) { described_class.new(taken_slots, player_one_coordinates, player_two_coordinates) }
+      it 'declares player one as the winner' do
+        winner_vertical_one.turn = winner_vertical_one.player_one
+        winner = winner_vertical_one.winner?
+        expect(winner).to equal(winner_vertical_one.player_one)
+      end
+    end
+
+      context 'when there four vertical coordinates going down for player two' do
+      taken_slots = [[4, 1], [4, 2], [4, 3], [4, 4],[2, 1], [3, 1], [5, 1]]
+      player_two_coordinates = [[4, 1], [4, 2], [4, 3], [4, 4]]
+      player_one_coordinates = [[2, 1], [3, 1], [5, 1]]
+      subject(:winner_vertical_two) { described_class.new(taken_slots, player_one_coordinates, player_two_coordinates) }
+      it 'declares player two as the winner' do
+        winner_vertical_two.turn = winner_vertical_two.player_two
+        winner = winner_vertical_two.winner?
+        expect(winner).to equal(winner_vertical_two.player_two)
+      end
+    end
+
+    context 'when there is a right diagonal match for player one' do 
+      taken_slots=[[3, 1], [4, 1], [4, 2], [5, 1], [7, 1], [6, 1], [5, 2], [6, 2], [5, 3], [6, 3], [6, 4]]
+      player_one_coordinates = [[3, 1], [4, 2], [7, 1], [6, 2], [5, 3], [6, 4]]
+      player_two_coordinates = [[4, 1], [5, 1], [5, 2], [6, 1], [6,3]]
+      subject(:diagonal_right) {described_class.new(taken_slots, player_one_coordinates, player_two_coordinates)}
+      it 'delcares player one as the winner' do
+        diagonal_right.turn = diagonal_right.player_one
+        winner = diagonal_right.winner?
+        expect(winner).to equal(diagonal_right.player_one)
+      end
+    end
+
+    context 'when there is a right diagonal match for player two' do 
+      taken_slots=[[3, 1], [4, 1], [4, 2], [5, 1], [7, 1], [6, 1], [5, 2], [6, 2], [5, 3], [6, 3], [6, 4]]
+      player_two_coordinates = [[3, 1], [4, 2], [7, 1], [6, 2], [5, 3], [6, 4]]
+      player_one_coordinates = [[4, 1], [5, 1], [5, 2], [6, 1], [6,3]]
+      subject(:diagonal_right_two) {described_class.new(taken_slots, player_one_coordinates, player_two_coordinates)}
+      it 'delcares player one as the winner' do
+        diagonal_right_two.turn = diagonal_right_two.player_two
+        winner = diagonal_right_two.winner?
+        expect(winner).to equal(diagonal_right_two.player_two)
+      end
+    end
+
+    context 'when there is a left diagonal match for player one' do
+      taken_slots = [[6,1], [5, 1], [5, 2], [4, 1], [4, 2], [3, 1], [2, 1], [3, 2], [3, 4], [3, 3], [3, 4]]
+      player_one_coordinates = [[6, 1], [5, 2], [4, 2], [2, 1], [4, 3], [3, 4]]
+      player_two_coordinates = [[5, 1], [4, 1], [3, 1], [3, 2], [3, 3]]
+      subject(:diagonal_left) {described_class.new(taken_slots, player_one_coordinates, player_two_coordinates)}
+
+      it 'declares player one as winner' do
+        diagonal_left.turn = diagonal_left.player_one
+        winner = diagonal_left.winner?
+        expect(winner).to equal(diagonal_left.player_one)
+      end
+    end
+
+    context 'when there is a left diagonal match for player two' do
+      taken_slots = [[6,1], [5, 1], [5, 2], [4, 1], [4, 2], [3, 1], [2, 1], [3, 2], [3, 4], [3, 3], [3, 4]]
+      player_two_coordinates = [[6, 1], [5, 2], [4, 2], [2, 1], [4, 3], [3, 4]]
+      player_one_coordinates = [[5, 1], [4, 1], [3, 1], [3, 2], [3, 3]]
+      subject(:diagonal_left_two) {described_class.new(taken_slots, player_one_coordinates, player_two_coordinates)}
+
+      it 'declares player one as winner' do
+        diagonal_left_two.turn = diagonal_left_two.player_two
+        winner = diagonal_left_two.winner?
+        expect(winner).to equal(diagonal_left_two.player_two)
+      end
+    end
+  end
 end
