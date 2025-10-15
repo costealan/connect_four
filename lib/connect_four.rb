@@ -6,7 +6,6 @@ attr_accessor :player_one, :player_two, :turn
     [[-1, -1], [ 1,  1]], # diagonal \
     [[-1,  1], [ 1, -1]]  # diagonal /
   ]
-
   def initialize(taken = [], player_one = [], player_two=[], turn = nil, winner = nil)
     @taken = taken
     @player_one = player_one
@@ -93,6 +92,31 @@ attr_accessor :player_one, :player_two, :turn
   def taken
     @taken
   end
+  def print_board
+  red   = "\e[31m"  
+  yellow = "\e[33m" 
+  reset = "\e[0m"
 
-  
+  puts "\nCurrent Board:"
+    6.downto(1) do |y|
+      row = (1..7).map do |x|
+        if @player_one.include?([x, y])
+          "#{red}O#{reset}"
+        elsif @player_two.include?([x, y])
+          "#{yellow}O#{reset}"
+        else
+          '.'
+        end
+      end
+      puts row.join(' ')
+    end
+    puts "1 2 3 4 5 6 7"
+    puts
+  end
 end
+
+taken_slots = [[6,1], [5, 1], [5, 2], [4, 1], [4, 2], [3, 1], [2, 1], [3, 2], [3, 4], [3, 3], [3, 4]]
+      
+player_two_coordinates = [[6, 1], [5, 2], [4, 2], [2, 1], [4, 3], [3, 4]]
+player_one_coordinates = [[5, 1], [4, 1], [3, 1], [3, 2], [3, 3]]
+Connect.new(taken_slots, player_one_coordinates, player_two_coordinates).print_board
