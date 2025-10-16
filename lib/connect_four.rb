@@ -1,11 +1,6 @@
 class Connect
 attr_accessor :player_one, :player_two, :turn
-  DIRECTION_PAIRS = [
-    [[-1,  0], [ 1,  0]], # horizontal
-    [[ 0, -1], [ 0,  1]], # vertical
-    [[-1, -1], [ 1,  1]], # diagonal \
-    [[-1,  1], [ 1, -1]]  # diagonal /
-  ]
+
   def initialize(taken = [], player_one = [], player_two=[], turn = nil, winner = nil)
     @taken = taken
     @player_one = player_one
@@ -19,18 +14,49 @@ attr_accessor :player_one, :player_two, :turn
     x, y = @turn&.last
     return nil unless x && y
 
-    coords = @turn
 
-    DIRECTION_PAIRS.each do |(d1, d2)|
-      total = 1 + count_one_dir(coords, x, y, *d1) + count_one_dir(coords, x, y, *d2)
-      if total >= 4
-        @winner = @turn
-        winner_message
-        return @winner
-      end
+    left = 1
+    i = 1
+    while @turn.include?([x - i, y])
+      left += 1
+      i += 1
     end
 
-    nil
+
+    right = 1
+    i = 1
+    while @turn.include?([x + i, y])
+      right += 1
+      i += 1
+    end
+
+    down = 1
+    i = 1
+    while @turn.include?([x, y - i])
+      down += 1
+      i += 1
+    end
+
+    diagonal_left = 1
+    i = 1
+    while @turn.include?([x - i, y - i])
+      diagonal_left += 1
+      i += 1
+    end
+
+    diagonal_right = 1
+    i = 1
+    while @turn.include?([x + i, y - i])
+      diagonal_right += 1
+      i += 1
+    end
+    
+    if [left, right, down, diagonal_left, diagonal_right].any? { |d| d >= 4}
+      @winner = @turn
+      winner_message
+      @winner
+    end
+
   end
 
   def winner_message
@@ -41,22 +67,9 @@ attr_accessor :player_one, :player_two, :turn
     end
   end
 
-  def count_one_dir(coords, x, y, dx, dy)
-    count = 0
-    loop do
-      x += dx
-      y += dy
-      break unless coords.include?([x, y])
-      count += 1
-    end
-    count
-  end
-
   def tie?
     @taken.length == 42 && @winner == nil
   end
-
-
   def change_turn
     if @turn == @player_one
       @turn = @player_two
@@ -124,6 +137,5 @@ attr_accessor :player_one, :player_two, :turn
       puts row.join(' ')
     end
     puts "1 2 3 4 5 6 7"
-    puts
   end
 end
