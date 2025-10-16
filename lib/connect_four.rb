@@ -70,6 +70,30 @@ attr_accessor :player_one, :player_two, :turn
   def tie?
     @taken.length == 42 && @winner == nil
   end
+
+  def game_loop(random_number = rand(1..100))
+    first_turn(random_number)
+    loop do
+      turn_flow
+      break if @winner || tie?
+      change_turn
+    end
+  end
+
+  def turn_flow
+    puts @turn == @player_one ? 'player one turn' : 'player two turn'
+    x, y = user_coordinates
+    add_chip(x, y, @turn)
+    print_board
+    winner? 
+  end
+
+  def user_coordinates
+    puts 'coose a coordinate x y'
+    input = gets.chomp
+    input.split(" ").map(&:to_i)
+  end
+
   def change_turn
     if @turn == @player_one
       @turn = @player_two

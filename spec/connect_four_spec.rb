@@ -285,4 +285,43 @@ describe Connect do
       end
     end
   end
+
+  describe '#game_loop' do
+    subject(:game) { described_class.new }
+    before do
+      allow(game).to receive(:first_turn)
+      allow(game).to receive(:turn_flow)
+    end
+
+    context 'when there is no winner and no tie' do
+      it 'calls #change_turn to keep the game going on' do
+        allow(game).to receive(:tie?).and_return(false, false, true)
+        allow(game).to receive(:change_turn)
+
+        game.game_loop
+        expect(game).to have_received(:change_turn).twice
+      end
+    end
+
+    context 'when there is a tie' do
+      it 'doesnt call #change_turn, ending the game' do
+        allow(game).to receive(:tie?).and_return(true)
+        allow(game).to receive(:change_turn)
+
+        game.game_loop
+        expect(game).not_to have_received(:change_turn)
+      end
+    end
+
+    context 'when there is a winner' do
+      it 'doesnt call #change_turn, ending the game' do
+        game.instance_variable_set(:@winner, game.player_one)
+        allow(game).to receive(:change_turn)
+
+        game.game_loop
+        expect(game).not_to have_received(:change_turn)
+      end
+    end
+  end
+
 end
