@@ -43,6 +43,10 @@ attr_accessor :player_one, :player_two, :turn
     count
   end
 
+  def tie?
+    @taken.length == 42 && @winner == nil
+  end
+
 
   def change_turn
     if @turn == @player_one
@@ -114,9 +118,3 @@ attr_accessor :player_one, :player_two, :turn
     puts
   end
 end
-
-taken_slots = [[6,1], [5, 1], [5, 2], [4, 1], [4, 2], [3, 1], [2, 1], [3, 2], [3, 4], [3, 3], [3, 4]]
-      
-player_two_coordinates = [[6, 1], [5, 2], [4, 2], [2, 1], [4, 3], [3, 4]]
-player_one_coordinates = [[5, 1], [4, 1], [3, 1], [3, 2], [3, 3]]
-Connect.new(taken_slots, player_one_coordinates, player_two_coordinates).print_board
