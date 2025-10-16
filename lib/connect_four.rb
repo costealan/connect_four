@@ -25,11 +25,20 @@ attr_accessor :player_one, :player_two, :turn
       total = 1 + count_one_dir(coords, x, y, *d1) + count_one_dir(coords, x, y, *d2)
       if total >= 4
         @winner = @turn
+        winner_message
         return @winner
       end
     end
 
     nil
+  end
+
+  def winner_message
+    if @winner == @player_one
+      puts 'player one wins!'
+    else
+      puts 'player two wins!'
+    end
   end
 
   def count_one_dir(coords, x, y, dx, dy)
