@@ -95,14 +95,7 @@ describe Connect do
       end
     end
 
-    context 'when the conditions are incorrect' do
-      let(:game) {described_class.new([[4, 1]])} 
-      it 'doesnt duplicate the coordinate in taken' do
-        game.add_chip(4, 1, game.player_one)
-        result = game.taken
-        expect(result).to eq([[4, 1]])
-      end
-    end
+    
   end
 
   describe '#first_turn' do
@@ -324,4 +317,31 @@ describe Connect do
     end
   end
 
+  describe '#user_coordinates' do
+    subject(:game) { described_class.new }
+    before do
+      allow(game).to receive(:puts)
+    end
+    context 'when user gives the right input' do 
+      it 'calls add_chip' do
+        allow(game).to receive(:gets).and_return("2 1")
+        allow(game).to receive(:add_chip)
+
+        game.user_coordinates
+        expect(game).to have_received(:add_chip).once
+      end
+    end
+
+    context 'when the conditions are incorrect' do
+      let(:game_duplicate) {described_class.new([[4, 1]])} 
+      it 'it prompts user to add other input' do
+        allow(game_duplicate).to receive(:gets).and_return("4 1", "2 1")
+        allow(game_duplicate).to receive(:add_chip)
+        allow(game_duplicate).to receive(:puts) 
+
+        game_duplicate.user_coordinates
+        expect(game_duplicate).to have_received(:puts).with('wrong input, please enter a correct coordinate').once
+      end
+    end
+  end
 end

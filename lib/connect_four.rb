@@ -82,16 +82,20 @@ attr_accessor :player_one, :player_two, :turn
 
   def turn_flow
     puts @turn == @player_one ? 'player one turn' : 'player two turn'
-    x, y = user_coordinates
-    add_chip(x, y, @turn)
+    user_coordinates
     print_board
     winner? 
   end
 
   def user_coordinates
     puts 'coose a coordinate x y'
-    input = gets.chomp
-    input.split(" ").map(&:to_i)
+    x, y = gets.chomp.split(" ").map(&:to_i)
+    if valid_coordinates?(x, y) && available_coordinate?(x, y) && landing?(x, y)
+      add_chip(x, y, @turn)
+    else
+      puts 'wrong input, please enter a correct coordinate'
+      user_coordinates
+    end
   end
 
   def change_turn
@@ -111,10 +115,8 @@ attr_accessor :player_one, :player_two, :turn
   end
 
   def add_chip(x, y, current_player)
-    if valid_coordinates?(x, y) && available_coordinate?(x, y) && landing?(x, y)
       @taken.push([x, y])
       current_player.push([x, y])
-    end
   end
 
   def valid_coordinates?(x, y)
